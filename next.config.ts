@@ -1,8 +1,12 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: 'export', // <--- Add this line
-  // If you have images, you might also need:
-  images: { unoptimized: true } 
+  output: 'export',
+  trailingSlash: true,
+  images: { 
+    unoptimized: true 
+  },
+  // Ensure the base path is correct if your site is in a subfolder
+  // basePath: '', 
 };
 
 export default nextConfig;

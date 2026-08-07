@@ -18,10 +18,11 @@ const images = [
 ];
 
 const reelLinks = [
-  "https://www.instagram.com/p/DT2ZW5nEV78/",
-  "https://www.instagram.com/p/DTy8W1sEWHI/",
-  "https://www.instagram.com/p/DUF8KJEkeMD/",
-  "https://www.instagram.com/p/DTJv79rk0fY/"
+  "https://www.instagram.com/p/DWf5_e_kSnd/",
+  "https://www.instagram.com/p/DWYv9tgEXbY/",
+  "https://www.instagram.com/p/DWBA2uVEZE5/",
+  "https://www.instagram.com/p/DVvnomDkdc6/",
+  "https://www.instagram.com/p/DWf5_e_kSnd/",
 ];
 
 export default function GalleryPage() {

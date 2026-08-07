@@ -1,0 +1,19 @@
+import { MetadataRoute } from 'next'
+ 
+export default function robots(): MetadataRoute.Robots {
+  return {
+    rules: {
+      userAgent: '*',
+      allow: '/',
+      // We block these to protect your business logic and user privacy
+      disallow: [
+        '/admin', 
+        '/api', 
+        '/dashboard', 
+        '/login',
+        '/private'
+      ],
+    },
+    sitemap: 'https://gotrektravels.com/sitemap.xml',
+  }
+}

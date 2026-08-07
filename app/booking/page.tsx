@@ -1,230 +1,445 @@
 "use client";
-import { useState, Suspense, useEffect } from 'react';
+import React, { useState, Suspense, useEffect } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { MapPin, Calendar, Users, Info, Mountain, ShieldCheck, Clock, Loader2, ArrowRight } from 'lucide-react';
-
-/**
- * GOTREK TRAVELS - PROFESSIONAL BOOKING SYSTEM 2026
- * Features:
- * - Dynamic WhatsApp Message Construction
- * - SEO Semantic HTML structure
- * - Real-time UI feedback (Loading states)
- * - Automatic URL Param sync
- */
+import {
+  MapPin, Calendar, Mountain,
+  ShieldCheck, Clock, Loader2, ArrowRight,
+  Globe, HeartPulse, CheckCircle2,
+  Star, Phone, FileText, Compass, CreditCard
+} from 'lucide-react';
 
 function BookingForm() {
   const searchParams = useSearchParams();
   const [isRedirecting, setIsRedirecting] = useState(false);
-  
-  // Default selection logic
-  const initialTrek = searchParams.get('trek') || "Khaliya Top";
+  const [liveViewers, setLiveViewers] = useState(14);
+  const [paymentMethod, setPaymentMethod] = useState<'whatsapp' | 'razorpay'>('whatsapp');
+
+  const initialTrek = searchParams.get('trek') || "Adi Kailash & Om Parvat — Chhota Kailash";
 
   const [formData, setFormData] = useState({
     name: '',
     trek: initialTrek,
+    package: 'Standard',
     date: '',
     guests: '1',
+    departure: '',
     message: ''
   });
 
-  // Keep state in sync with URL if user navigates back/forth
   useEffect(() => {
-    const trekParam = searchParams.get('trek');
-    if (trekParam) {
-      setFormData(prev => ({ ...prev, trek: trekParam }));
-    }
-  }, [searchParams]);
+    const interval = setInterval(() => {
+      setLiveViewers(Math.floor(Math.random() * (22 - 9 + 1) + 9));
+    }, 8000);
+    return () => clearInterval(interval);
+  }, []);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
+  ) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const validateForm = () => {
+    if (!formData.name.trim()) {
+      alert("Please enter Pilgrim Full Name.");
+      return false;
+    }
+    if (!formData.date) {
+      alert("Please select a Preferred Start Date.");
+      return false;
+    }
+    if (!formData.departure) {
+      alert("Please select your Departure City.");
+      return false;
+    }
+    return true;
   };
 
   const handleWhatsAppRedirect = (e: React.FormEvent) => {
     e.preventDefault();
-    setIsRedirecting(true);
+    if (!validateForm()) return;
 
-    const phoneNumber = "917248285767"; // REPLACE WITH YOUR ACTUAL BUSINESS NUMBER
-    
-    /**
-     * PROFESSIONAL WHATSAPP MESSAGE STRUCTURE
-     * Uses %0A for new lines and * for Bold text
-     */
-    const text = `*🚨 NEW EXPEDITION INQUIRY - 2026*%0A` +
-                 `--------------------------------%0A` +
-                 `*👤 Full Name:* ${formData.name}%0A` +
-                 `*🏔️ Selected:* ${formData.trek}%0A` +
-                 `*📅 Start Date:* ${formData.date}%0A` +
-                 `*👥 Group Size:* ${formData.guests} Persons%0A` +
-                 `*💬 Note:* ${formData.message || 'Standard Package'}%0A` +
-                 `--------------------------------%0A` +
-                 `_Sent via Gotrek Travels Official Web Portal_`;
+    setIsRedirecting(true);
+    const phoneNumber = "917248285767";
+
+    const text =
+      `*🏔️ NEW YATRA REGISTRATION — GOTREK TRAVELS 2026*%0A` +
+      `━━━━━━━━━━━━━━━━━━━━━━━━━━%0A` +
+      `*👤 PILGRIM NAME:* ${formData.name}%0A` +
+      `*🗺️ EXPEDITION:* ${formData.trek}%0A` +
+      `*🎯 PACKAGE:* ${formData.package} Package%0A` +
+      `*📅 PREFERRED DATE:* ${formData.date}%0A` +
+      `*🚌 DEPARTURE FROM:* ${formData.departure}%0A` +
+      `*👥 GROUP SIZE:* ${formData.guests} Traveller(s)%0A` +
+      `*💬 SPECIAL REQUESTS:* ${formData.message || 'None'}%0A` +
+      `━━━━━━━━━━━━━━━━━━━━━━━━━━%0A` +
+      `_Please share the 2026 itinerary PDF, Inner Line Permit checklist & pricing._`;
 
     const whatsappUrl = `https://wa.me/${phoneNumber}?text=${text}`;
-
-    // Professional UX delay before opening tab
     setTimeout(() => {
-      window.open(whatsappUrl, '_blank');
+      window.location.href = whatsappUrl;
       setIsRedirecting(false);
-    }, 1000);
+    }, 8000);
   };
 
-  return (
-    <div className="grid lg:grid-cols-5 gap-12 items-start">
-      
-      {/* 1. EXPEDITION SUMMARY CARD (Left Side) */}
-      <aside className="lg:col-span-2 space-y-6 order-2 lg:order-1">
-        <div className="bg-slate-900 text-white p-8 rounded-[2.5rem] shadow-2xl relative overflow-hidden border border-white/5">
-          <div className="relative z-10">
-            <div className="bg-amber-500 text-slate-900 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest w-fit mb-4">
-              Selected Adventure
-            </div>
-            <h2 className="text-4xl font-black uppercase tracking-tighter mb-2 leading-none">
-              {formData.trek}
-            </h2>
-            <div className="flex items-center gap-2 text-amber-500 text-xs font-bold uppercase tracking-widest mb-8">
-              <MapPin size={14} /> Kumaon, Pithoragarh, UK
-            </div>
-            
-            <div className="space-y-6 border-t border-white/10 pt-8">
-              <div className="flex items-center gap-5">
-                <div className="w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center text-amber-500 border border-white/10">
-                  <Clock size={22} />
-                </div>
-                <div>
-                  <p className="text-[10px] text-slate-500 uppercase font-black tracking-widest">Availability</p>
-                  <p className="text-sm font-bold uppercase">2026 Season Open</p>
-                </div>
-              </div>
+  const handleRazorpayRedirect = () => {
+    if (!validateForm()) return;
 
-              <div className="flex items-center gap-5">
-                <div className="w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center text-amber-500 border border-white/10">
-                  <ShieldCheck size={22} />
+    // Save full booking details to local storage for the success page
+    if (typeof window !== "undefined") {
+      localStorage.setItem("gotrek_booking_details", JSON.stringify(formData));
+    }
+
+    const razorpayUrl = "https://razorpay.me/@gotrektravels";
+    
+    // Production-safe redirect to bypass aggressive mobile pop-up blockers
+    window.location.href = razorpayUrl;
+  };
+
+  const trekOptions = [
+    { value: "Adi Kailash & Om Parvat Standard Package— Chhota Kailash", label: "Adi Kailash & Om Parvat Standard Package — Chhota Kailash (Most Popular)" },
+    { value: "Adi Kailash & Om Parvat Premium Package— Chhota Kailash", label: "Adi Kailash & Om Parvat Premium Package — Chhota Kailash (Most Popular)" },
+    { value: "Kailash Mansarovar Yatra 2026", label: "Kailash Mansarovar Yatra 2026 — Lipulekh Pass" },
+    { value: "Aerial Kailash Mansarovar Darshan", label: "Aerial Kailash Mansarovar Darshan — Lucknow" },
+    { value: "Darma Valley & Panchachuli Expedition", label: "Darma Valley & Panchachuli Expedition" },
+    { value: "Khaliya Top Trek — Munsyari", label: "Khaliya Top Trek — Munsyari, Kumaon" },
+    { value: "Char Dham Yatra 2026", label: "Char Dham Yatra 2026 — Badrinath · Kedarnath · Gangotri · Yamunotri" },
+  ];
+
+  const departureOptions = [
+    "Delhi / NCR",
+    "Kathgodam / Haldwani",
+    "Pithoragarh",
+    "Tanakpur",
+    "Lucknow",
+    "Mumbai",
+    "Bangalore",
+    "Other City",
+  ];
+
+  const trekMeta: Record<string, { altitude: string; duration: string; permit: string; opens: string }> = {
+    default: { altitude: "5,945 m (19,505 ft)", duration: "5 Days · 4 Nights", permit: "Inner Line Permit (ILP)", opens: "May 8, 2026" },
+  };
+  const meta = trekMeta[formData.trek] ?? trekMeta["default"];
+
+  return (
+    <div className="grid lg:grid-cols-12 gap-8 items-start">
+      {/* LEFT SIDEBAR — 5 COLS */}
+      <aside className="lg:col-span-5 space-y-5 order-2 lg:order-1">
+        <div
+          className="group relative rounded-[3rem] overflow-hidden p-10 shadow-2xl transition-all duration-700 border border-white/10"
+          style={{ background: "linear-gradient(135deg,#0a0f1e 0%,#0f1a10 100%)" }}
+        >
+          <div className="absolute top-0 right-0 w-72 h-72 rounded-full pointer-events-none"
+            style={{ background: "radial-gradient(circle,rgba(245,158,11,0.12),transparent)", filter: "blur(60px)" }} />
+          <Mountain className="absolute -bottom-14 -right-14 text-white/[0.04] w-64 h-64 rotate-12 pointer-events-none" />
+
+          <div className="relative z-10">
+            <div className="flex items-center gap-3 mb-7 px-4 py-2.5 rounded-2xl w-fit"
+              style={{ background: "rgba(245,158,11,0.08)", border: "1px solid rgba(245,158,11,0.18)" }}>
+              <span className="h-2 w-2 rounded-full bg-amber-500 animate-pulse"
+                style={{ boxShadow: "0 0 8px rgba(245,158,11,0.9)" }} />
+              <p className="text-[9px] font-black text-amber-400 uppercase tracking-widest">
+                {liveViewers} pilgrims viewing this right now
+              </p>
+            </div>
+
+            <span className="inline-block px-4 py-1.5 rounded-full text-amber-500 text-[9px] font-black uppercase tracking-[0.2em] mb-4"
+              style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)" }}>
+              2026 Season · Opens May 8
+            </span>
+
+            <h2
+              className="text-white uppercase tracking-tighter leading-none mb-2 group-hover:text-amber-400 transition-colors duration-500"
+              style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "clamp(36px,5vw,56px)" }}
+            >
+              {formData.trek.split('—')[0].trim()}
+            </h2>
+            <p className="text-amber-400/70 font-medium text-sm mb-8 italic">
+              {formData.trek.split('—')[1]?.trim() || "Kumaon Himalayas, Uttarakhand"}
+            </p>
+
+            <div className="grid grid-cols-2 gap-3 mb-8">
+              {[
+                { icon: <Mountain size={16} />, label: "Max Altitude", val: meta.altitude },
+                { icon: <Clock size={16} />, label: "Duration", val: meta.duration },
+                { icon: <FileText size={16} />, label: "Permit", val: meta.permit },
+                { icon: <Calendar size={16} />, label: "Season Opens", val: meta.opens },
+              ].map((item) => (
+                <div key={item.label}
+                  className="p-4 rounded-2xl transition-colors"
+                  style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.06)" }}>
+                  <div className="text-amber-500 mb-1.5">{item.icon}</div>
+                  <p className="text-[8px] text-slate-500 uppercase font-black tracking-widest mb-0.5">{item.label}</p>
+                  <p className="text-[11px] font-black text-slate-200 leading-tight">{item.val}</p>
                 </div>
-                <div>
-                  <p className="text-[10px] text-slate-500 uppercase font-black tracking-widest">Expedition Safety</p>
-                  <p className="text-sm font-bold uppercase">Native Ground Team</p>
-                </div>
+              ))}
+            </div>
+
+            <div className="mb-8 p-5 rounded-2xl"
+              style={{ background: "rgba(245,158,11,0.06)", border: "1px solid rgba(245,158,11,0.14)" }}>
+              <p className="text-[9px] font-black uppercase tracking-[0.22em] text-amber-500 mb-3">
+                Sacred Sites on This Route
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {["Jolingkong", "Parvati Sarovar", "Gauri Kund", "Nabhidhang", "Om Symbol Darshan", "Vyas Cave", "Pandav Fort", "Gunji Village"].map((site) => (
+                  <span key={site}
+                    className="text-[9px] font-black uppercase tracking-wider text-slate-300 px-2.5 py-1 rounded-full"
+                    style={{ background: "rgba(255,255,255,0.06)" }}>
+                    {site}
+                  </span>
+                ))}
               </div>
+            </div>
+
+            <div className="space-y-3 border-t pt-7" style={{ borderColor: "rgba(255,255,255,0.08)" }}>
+              {[
+                { icon: <ShieldCheck size={16} />, text: "Inner Line Permit — fully managed" },
+                { icon: <Compass size={16} />, text: "IMF-Certified native Kumaoni guides" },
+                { icon: <HeartPulse size={16} />, text: "Oxygen + AMS protocol on every vehicle" },
+                { icon: <Clock size={16} />, text: "24/7 satellite phone at ITBP checkposts" },
+                { icon: <Star size={16} />, text: "4.9★ Google · 1,000+ verified pilgrim reviews" },
+              ].map((item) => (
+                <div key={item.text} className="flex items-center gap-3 group/row">
+                  <div className="text-amber-500 flex-shrink-0">{item.icon}</div>
+                  <span className="text-xs font-bold text-slate-400 group-hover/row:text-slate-200 transition-colors">
+                    {item.text}
+                  </span>
+                  <CheckCircle2 size={14} className="text-emerald-500 ml-auto opacity-0 group-hover/row:opacity-100 transition-opacity" />
+                </div>
+              ))}
             </div>
           </div>
-          
-          {/* Decorative Mountain Icon */}
-          <Mountain className="absolute -bottom-12 -right-12 text-white/5 w-48 h-48 pointer-events-none" />
         </div>
 
-        {/* Informational Note */}
-        <div className="bg-white p-6 rounded-[2rem] border border-slate-200 flex gap-4 shadow-sm">
-          <div className="bg-amber-100 p-2 rounded-lg h-fit">
-            <Info className="text-amber-600" size={18} />
+        <div className="p-7 rounded-[2.5rem] flex items-center gap-6 shadow-xl"
+          style={{ background: "linear-gradient(135deg,#f59e0b,#d97706)", boxShadow: "0 20px 40px rgba(245,158,11,0.3)" }}>
+          <div className="w-14 h-14 bg-slate-900 rounded-2xl flex items-center justify-center flex-shrink-0">
+            <Phone className="text-amber-500" size={24} />
           </div>
           <div>
-            <h4 className="text-xs font-black uppercase text-slate-900 mb-1">Permit Requirements</h4>
-            <p className="text-[11px] text-slate-500 font-medium leading-relaxed">
-              Inner Line Permits and Border transit clearances are managed by our Pithoragarh office once booking is locked.
+            <h4 className="text-slate-900 font-black uppercase text-sm tracking-tight mb-0.5">
+              Need Help Planning?
+            </h4>
+            <p className="text-slate-900/70 text-xs font-bold leading-snug mb-2">
+              Call our Pithoragarh office directly
             </p>
+            <a href="tel:+917248285767"
+              className="text-slate-900 font-black text-sm tracking-tight hover:underline">
+              +91 72482 85767
+            </a>
           </div>
         </div>
       </aside>
 
-      {/* 2. REGISTRATION FORM (Right Side) */}
-      <section className="lg:col-span-3 bg-white p-8 md:p-12 rounded-[3.5rem] shadow-2xl border border-slate-100 order-1 lg:order-2">
-        <form onSubmit={handleWhatsAppRedirect} className="space-y-8">
-          
+      {/* RIGHT FORM CONTAINER — 7 COLS */}
+      <section className="lg:col-span-7 bg-white p-8 md:p-14 rounded-[3.5rem] shadow-[0_40px_100px_-20px_rgba(0,0,0,0.08)] border border-slate-100 order-1 lg:order-2">
+        <div className="mb-10">
+          <div className="flex items-center gap-2 mb-4">
+            <span className="h-px w-8 bg-amber-500 inline-block" />
+            <span className="text-[9px] font-black uppercase tracking-[0.3em] text-amber-500">
+              Adi Kailash · Om Parvat · Kailash Mansarovar 2026
+            </span>
+          </div>
+          <h3
+            className="text-slate-900 uppercase tracking-tighter mb-2"
+            style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: "clamp(32px,5vw,48px)" }}
+          >
+            Yatra <span className="text-amber-500">Registration</span>
+          </h3>
+          <p className="text-slate-400 text-sm font-bold uppercase tracking-widest">
+            Inner Line Permit · ITBP Clearance · Custom Itinerary — All Handled
+          </p>
+        </div>
+
+        <div className="space-y-8">
+          {/* Row 1: Name + Expedition */}
           <div className="grid md:grid-cols-2 gap-8">
-            <div className="space-y-3">
-              <label className="text-[10px] font-black uppercase text-slate-400 ml-1 tracking-[0.15em]">Guest Name</label>
-              <input 
-                required 
-                type="text" 
-                name="name" 
-                value={formData.name} 
-                onChange={handleChange} 
-                placeholder="Enter Full Name" 
-                className="w-full p-5 rounded-2xl bg-slate-50 border-2 border-slate-50 focus:border-amber-500 focus:bg-white transition-all outline-none font-bold text-slate-900 placeholder:text-slate-300" 
+            <div className="group space-y-2">
+              <label className="text-[9px] font-black uppercase text-slate-400 ml-1 tracking-[0.2em] group-focus-within:text-amber-600 transition-colors block">
+                Pilgrim Full Name *
+              </label>
+              <input
+                required
+                type="text"
+                name="name"
+                value={formData.name}
+                onChange={handleChange}
+                placeholder="Ex. Rahul Sharma"
+                className="w-full pb-3 bg-transparent border-b-2 border-slate-100 focus:border-amber-500 transition-all outline-none font-black text-lg text-slate-900 placeholder:text-slate-200"
               />
             </div>
 
-            <div className="space-y-3">
-              <label className="text-[10px] font-black uppercase text-slate-400 ml-1 tracking-[0.15em]">Expedition</label>
+            <div className="group space-y-2">
+              <label className="text-[9px] font-black uppercase text-slate-400 ml-1 tracking-[0.2em] group-focus-within:text-amber-600 transition-colors block">
+                Select Sacred Route *
+              </label>
               <div className="relative">
-                <select 
-                  name="trek" 
-                  value={formData.trek} 
-                  onChange={handleChange} 
-                  className="w-full p-5 rounded-2xl bg-slate-50 border-2 border-slate-50 focus:border-amber-500 focus:bg-white transition-all outline-none font-bold text-slate-900 appearance-none cursor-pointer"
+                <select
+                  name="trek"
+                  value={formData.trek}
+                  onChange={handleChange}
+                  className="w-full pb-3 bg-transparent border-b-2 border-slate-100 focus:border-amber-500 transition-all outline-none font-black text-base text-slate-900 appearance-none cursor-pointer"
                 >
-                   <option value="Adi Kailash">Adi Kailash</option>
-                  <option value="Khaliya Top">Khaliya Top (Munsyari)</option>
-                  <option value="Om Parvat">Om Parvat Darshan</option>
-                  <option value="Darma Valley">Darma Valley</option>
-                  <option value="Kailash Mansarovar">Kailash Mansarovar</option>
-                  
+                  {trekOptions.map((opt) => (
+                    <option key={opt.value} value={opt.value}>{opt.label}</option>
+                  ))}
                 </select>
-                <ArrowRight className="absolute right-5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-300 pointer-events-none rotate-90" />
+                <ArrowRight className="absolute right-0 top-2 w-4 h-4 text-amber-500 pointer-events-none rotate-90" />
               </div>
             </div>
           </div>
 
+          {/* Row 2: Date + Departure City */}
           <div className="grid md:grid-cols-2 gap-8">
-            <div className="space-y-3">
-              <label className="flex items-center gap-2 text-[10px] font-black uppercase text-slate-400 ml-1 tracking-[0.15em]">
-                <Calendar size={14} className="text-amber-500" /> Planned Start Date
+            <div className="group space-y-2">
+              <label className="text-[9px] font-black uppercase text-slate-400 ml-1 tracking-[0.2em] group-focus-within:text-amber-600 transition-colors block">
+                Preferred Start Date *
               </label>
-              <input 
-                required 
-                type="date" 
-                name="date" 
-                value={formData.date} 
-                onChange={handleChange} 
-                className="w-full p-5 rounded-2xl bg-slate-50 border-2 border-slate-50 focus:border-amber-500 focus:bg-white transition-all outline-none font-bold text-slate-900" 
+              <input
+                required
+                type="date"
+                name="date"
+                value={formData.date}
+                onChange={handleChange}
+                min="2026-05-08"
+                max="2026-10-31"
+                className="w-full pb-3 bg-transparent border-b-2 border-slate-100 focus:border-amber-500 transition-all outline-none font-black text-lg text-slate-900"
               />
             </div>
-            <div className="space-y-3">
-              <label className="flex items-center gap-2 text-[10px] font-black uppercase text-slate-400 ml-1 tracking-[0.15em]">
-                <Users size={14} className="text-amber-500" /> Total Travelers
+            <div className="group space-y-2">
+              <label className="text-[9px] font-black uppercase text-slate-400 ml-1 tracking-[0.2em] group-focus-within:text-amber-600 transition-colors block">
+                Departure City *
               </label>
-              <input 
-                type="number" 
-                name="guests" 
-                min="1" 
-                value={formData.guests} 
-                onChange={handleChange} 
-                className="w-full p-5 rounded-2xl bg-slate-50 border-2 border-slate-50 focus:border-amber-500 focus:bg-white transition-all outline-none font-bold text-slate-900" 
-              />
+              <div className="relative">
+                <select
+                  name="departure"
+                  value={formData.departure}
+                  onChange={handleChange}
+                  className="w-full pb-3 bg-transparent border-b-2 border-slate-100 focus:border-amber-500 transition-all outline-none font-black text-base text-slate-900 appearance-none cursor-pointer"
+                >
+                  <option value="">Select Departure City</option>
+                  {departureOptions.map((d) => (
+                    <option key={d} value={d}>{d}</option>
+                  ))}
+                </select>
+                <ArrowRight className="absolute right-0 top-2 w-4 h-4 text-amber-500 pointer-events-none rotate-90" />
+              </div>
             </div>
           </div>
 
-          <div className="space-y-3">
-            <label className="text-[10px] font-black uppercase text-slate-400 ml-1 tracking-[0.15em]">Additional Requests / Medical</label>
-            <textarea 
-              name="message" 
-              value={formData.message} 
-              onChange={handleChange} 
-              rows={4} 
-              placeholder="Tell us about food preferences or health conditions..." 
-              className="w-full p-5 rounded-2xl bg-slate-50 border-2 border-slate-50 focus:border-amber-500 focus:bg-white transition-all outline-none font-medium text-slate-700 placeholder:text-slate-300"
-            ></textarea>
+          {/* Row 3: Travellers */}
+          <div className="group space-y-2">
+            <label className="text-[9px] font-black uppercase text-slate-400 ml-1 tracking-[0.2em] group-focus-within:text-amber-600 transition-colors block">
+              Number of Travellers *
+            </label>
+            <div className="flex flex-wrap gap-3 pt-1">
+              {["1", "2", "3–5", "6–10", "11–20", "20+"].map((n) => (
+                <button
+                  key={n}
+                  type="button"
+                  onClick={() => setFormData({ ...formData, guests: n })}
+                  className="px-5 py-2.5 rounded-xl font-black text-[11px] uppercase tracking-widest transition-all border-2"
+                  style={{
+                    background: formData.guests === n ? "#f59e0b" : "#f8f9fb",
+                    borderColor: formData.guests === n ? "#f59e0b" : "#e8eaf0",
+                    color: formData.guests === n ? "#0f172a" : "#94a3b8",
+                  }}
+                >
+                  {n}
+                </button>
+              ))}
+            </div>
           </div>
 
-          <button 
-            type="submit" 
-            disabled={isRedirecting}
-            className={`w-full py-6 rounded-2xl font-black text-xs uppercase tracking-[0.25em] flex items-center justify-center gap-4 transition-all transform active:scale-[0.98] shadow-2xl ${
-              isRedirecting 
-              ? 'bg-slate-100 text-slate-400 cursor-not-allowed' 
-              : 'bg-[#25D366] text-white hover:bg-slate-900 shadow-green-500/20 hover:shadow-slate-900/30'
-            }`}
-          >
-            {isRedirecting ? (
-              <Loader2 className="w-6 h-6 animate-spin" />
+          {/* Row 4: Special requests */}
+          <div className="group space-y-2 pt-2">
+            <label className="text-[9px] font-black uppercase text-slate-400 ml-1 tracking-[0.2em] group-focus-within:text-amber-600 transition-colors block">
+              Special Requests / Medical Notes
+            </label>
+            <textarea
+              name="message"
+              value={formData.message}
+              onChange={handleChange}
+              rows={3}
+              placeholder="Medical fitness details, food preferences, VIP pickup from Delhi/Kathgodam, budget range..."
+              className="w-full p-5 rounded-[1.5rem] bg-slate-50 border-2 border-slate-50 focus:border-amber-500 focus:bg-white transition-all outline-none font-medium text-slate-700 placeholder:text-slate-300 text-sm leading-relaxed resize-none"
+            />
+          </div>
+
+          {/* PAYMENT ACTION CHOICE */}
+          <div className="space-y-4 pt-2">
+            <label className="text-[9px] font-black uppercase text-slate-400 ml-1 tracking-[0.2em] block">
+              Choose Booking Method
+            </label>
+            
+            <div className="grid grid-cols-2 gap-3">
+              <button
+                type="button"
+                onClick={() => setPaymentMethod('whatsapp')}
+                className={`p-4 rounded-2xl flex items-center justify-center gap-2 font-black text-xs uppercase tracking-wider border-2 transition-all ${
+                  paymentMethod === 'whatsapp'
+                    ? "border-amber-500 bg-amber-50 text-amber-950"
+                    : "border-slate-100 bg-slate-50 text-slate-400"
+                }`}
+              >
+                <Phone size={14} /> Inquiry / WhatsApp
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setPaymentMethod('razorpay')}
+                className={`p-4 rounded-2xl flex items-center justify-center gap-2 font-black text-xs uppercase tracking-wider border-2 transition-all ${
+                  paymentMethod === 'razorpay'
+                    ? "border-amber-500 bg-amber-50 text-amber-950"
+                    : "border-slate-100 bg-slate-50 text-slate-400"
+                }`}
+              >
+                <CreditCard size={14} /> Direct Online Pay
+              </button>
+            </div>
+
+            {paymentMethod === 'whatsapp' ? (
+              <div>
+                <button
+                  type="button"
+                  onClick={handleWhatsAppRedirect}
+                  disabled={isRedirecting}
+                  className={`w-full group/btn relative overflow-hidden py-6 rounded-[2rem] font-black text-[11px] uppercase tracking-[0.35em] transition-all active:scale-[0.98] ${
+                    isRedirecting
+                      ? "bg-slate-100 text-slate-400 cursor-not-allowed"
+                      : "bg-slate-950 text-white"
+                  }`}
+                >
+                  <div className="relative z-10 flex items-center justify-center gap-4">
+                    {isRedirecting ? (
+                      <Loader2 className="w-5 h-5 animate-spin" />
+                    ) : (
+                      <>
+                        <span>Confirm & Book on WhatsApp</span>
+                        <ArrowRight size={16} />
+                      </>
+                    )}
+                  </div>
+                </button>
+              </div>
             ) : (
-              <>
-                <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.415-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-                Secure Slot on WhatsApp
-              </>
+              <div className="p-6 bg-slate-50 rounded-[2rem] border border-slate-100 space-y-4">
+                <button
+                  type="button"
+                  onClick={handleRazorpayRedirect}
+                  className="inline-flex items-center justify-center w-full px-6 py-4 bg-[#d99a2b] text-[#0a120a] font-bold text-xs uppercase tracking-wider rounded-xl hover:brightness-110 transition-all shadow-lg focus:outline-none"
+                >
+                  <span>Pay Deposit & Book via Razorpay</span>
+                  <ArrowRight size={16} className="ml-2" />
+                </button>
+                <p className="text-center text-[9px] font-black text-slate-400 uppercase tracking-widest">
+                  🔒 Requires complete details before proceeding
+                </p>
+              </div>
             )}
-          </button>
-        </form>
+          </div>
+        </div>
       </section>
     </div>
   );
@@ -232,40 +447,11 @@ function BookingForm() {
 
 export default function BookingPage() {
   return (
-    <main className="min-h-screen pt-32 pb-20 bg-slate-50 px-6">
+    <main className="min-h-screen pt-28 pb-24 px-6 bg-slate-50">
       <div className="max-w-7xl mx-auto">
-        
-        {/* SEO Header Section */}
-        <header className="max-w-3xl mb-16">
-          <h1 className="text-5xl md:text-8xl font-[1000] text-slate-900 uppercase tracking-tighter leading-[0.85] mb-8">
-            Start Your <span className="text-amber-500 italic font-serif lowercase tracking-normal">journey</span>
-          </h1>
-          <p className="text-slate-500 text-lg md:text-xl font-medium leading-relaxed border-l-4 border-amber-500 pl-6">
-            Official registration portal for Gotrek Travels. Complete your details below to receive a customized itinerary and availability report on your WhatsApp.
-          </p>
-        </header>
-        
-        {/* Form with Fallback */}
-        <Suspense fallback={
-          <div className="h-96 flex flex-col items-center justify-center gap-4">
-            <Loader2 className="animate-spin text-amber-500" size={40} />
-            <p className="font-black uppercase tracking-[0.3em] text-slate-400 animate-pulse text-xs">Synchronizing Portal...</p>
-          </div>
-        }>
+        <Suspense fallback={<Loader2 className="animate-spin text-amber-500 mx-auto" size={32} />}>
           <BookingForm />
         </Suspense>
-
-        {/* Professional Footer */}
-        <footer className="mt-32 border-t border-slate-200 pt-12 flex flex-col md:flex-row justify-between items-center gap-8">
-          <div className="space-y-2">
-            <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">© 2026 Gotrek Travels Pithoragarh</p>
-            <p className="text-[9px] font-bold text-slate-300 uppercase tracking-tight">Regd. Uttarakhand Adventure Tourism Unit</p>
-          </div>
-          <div className="flex gap-10">
-            <span className="text-[10px] font-black uppercase tracking-widest text-slate-500 hover:text-amber-500 transition-colors cursor-pointer border-b border-transparent hover:border-amber-500">Security Policy</span>
-            <span className="text-[10px] font-black uppercase tracking-widest text-slate-500 hover:text-amber-500 transition-colors cursor-pointer border-b border-transparent hover:border-amber-500">Refund Terms</span>
-          </div>
-        </footer>
       </div>
     </main>
   );

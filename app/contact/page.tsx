@@ -113,7 +113,7 @@ export default function ContactPage() {
                     <a href={`https://wa.me/${WHATSAPP_NUMBER}`} className="flex items-center gap-3 bg-emerald-50 text-emerald-700 px-8 py-4 rounded-full text-[11px] font-black uppercase tracking-widest hover:bg-emerald-600 hover:text-white transition-all shadow-sm">
                       <MessageCircle size={16} strokeWidth={3} /> WhatsApp
                     </a>
-                    <a href="mailto:hello@gotrek.com" className="flex items-center gap-3 bg-slate-950 text-white px-8 py-4 rounded-full text-[11px] font-black uppercase tracking-widest hover:bg-amber-500 hover:text-slate-950 transition-all shadow-xl">
+                    <a href="mailto:mail@gotrektravels.com" className="flex items-center gap-3 bg-slate-950 text-white px-8 py-4 rounded-full text-[11px] font-black uppercase tracking-widest hover:bg-amber-500 hover:text-slate-950 transition-all shadow-xl">
                       <Mail size={16} strokeWidth={3} /> Email Dispatch
                     </a>
                   </div>
@@ -134,7 +134,7 @@ export default function ContactPage() {
 
           {/* RIGHT: High-Performance Form */}
           <div className="lg:col-span-7 reveal-up">
-            <div className="bg-slate-50/80 backdrop-blur-xl p-10 md:p-20 rounded-[5rem] border border-slate-200 shadow-2xl relative overflow-hidden">
+            <div className="bg-slate-50/80  p-10 md:p-20 rounded-[5rem] border border-slate-200 shadow-2xl relative overflow-hidden">
               {status === "success" ? (
                 <div className="text-center py-24 animate-in fade-in zoom-in duration-1000">
                   <div className="bg-emerald-500 w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-10 shadow-3xl">

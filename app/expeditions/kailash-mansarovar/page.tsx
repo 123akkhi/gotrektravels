@@ -1,14 +1,17 @@
 "use client";
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { 
   Moon, ShieldCheck, ClipboardCheck, Timer, Compass, 
   ArrowRight, HeartPulse, MapPin, Coffee, BedDouble, 
-  Headphones, Wind, Shirt, Mountain, Utensils, ThermometerSnowflake 
+  Headphones, Wind, Shirt, Mountain, Utensils, ThermometerSnowflake,
+  Star, CheckCircle2, XCircle, ChevronDown, Plus, Minus
 } from 'lucide-react';
 
 export default function MansarovarPage() {
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
+
   useEffect(() => {
     const observerOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
     const observer = new IntersectionObserver((entries) => {
@@ -25,6 +28,36 @@ export default function MansarovarPage() {
 
     return () => observer.disconnect();
   }, []);
+
+  const inclusions = [
+    "Tibet Group Visa & Permit Fees",
+    "5-Star Stay in Kathmandu (Twin Sharing)",
+    "Deluxe Guest Houses in Tibet",
+    "Private Kitchen Caravan & Satvik Meals",
+    "Oxygen Cylinders & Medical Kit Bag",
+    "Certified Sherpa & Bhotiya Guides",
+    "All Ground Transfers in Luxury Coach"
+  ];
+
+  const exclusions = [
+    "International Flight to Kathmandu",
+    "Personal Horse/Pony for Parikrama",
+    "Travel & Evacuation Insurance",
+    "Personal Laundry & Tips",
+    "Emergency Rescue Costs"
+  ];
+
+  const reviews = [
+    { name: "Amitav Ghosh", location: "Mumbai", text: "The spiritual energy at Mansarovar is indescribable. Gotrek handled the Tibet border logistics flawlessly.", rating: 5 },
+    { name: "Priya Sharma", location: "Delhi", text: "Safety was my main concern. The O2 checks and the kitchen team were life-savers at 18,000ft.", rating: 5 },
+    { name: "Rajesh Iyer", location: "Bangalore", text: "Best decision for 2024 batch. Looking forward to sending my parents with them in 2026.", rating: 5 }
+  ];
+
+  const faqs = [
+    { q: "What is the age limit for the 2026 Yatra?", a: "The official age bracket is 18 to 70 years. However, a strict medical fitness certificate is mandatory for all pilgrims." },
+    { q: "Is the Tibet Group Visa guaranteed?", a: "We handle 100% of the permit paperwork. While subject to embassy regulations, our success rate in 2024-25 was 99%." },
+    { q: "Can I do the Parikrama on a horse?", a: "Yes, horses/ponies are available for hire locally in Tibet for Day 1 and Day 3 of the Kora. Day 2 is highly steep." }
+  ];
 
   const batches = [
     { moon: "May Full Moon", date: "May 24 - June 06, 2026", status: "Filling Fast", accent: "bg-indigo-50" },
@@ -66,10 +99,10 @@ export default function MansarovarPage() {
               <span className="text-indigo-300 font-bold uppercase tracking-widest text-[10px]">Expedition 2026</span>
             </div>
             <h1 className="text-4xl md:text-7xl lg:text-8xl font-black text-white uppercase tracking-tight leading-[0.9] mb-6">
-              KAILASH <br /> <span className="text-indigo-500 italic font-serif lowercase">Mansarovar</span>
+              Kailash Mansarovar Yatra <br /> <span className="text-indigo-500 italic font-serif lowercase">2026 booking</span>
             </h1>
             <p className="text-slate-300 text-base md:text-xl max-w-2xl font-medium leading-relaxed opacity-90">
-              The ultimate 14-day odyssey to the center of the universe. Engineered for safety, layered for the plateau, and spiritually curated.
+               Kailash Mansarovar Yatra 2026 booking The ultimate 14-day odyssey to the center of the universe. Engineered for safety, layered for the plateau, and spiritually curated.
             </p>
           </div>
         </section>
@@ -94,7 +127,7 @@ export default function MansarovarPage() {
           </div>
         </section>
 
-        {/* MANSAROVAR SPIRITUAL OVERVIEW - ADDED SECTION */}
+        {/* SPIRITUAL OVERVIEW */}
         <section className="py-16 md:py-24 bg-white">
           <div className="max-w-4xl mx-auto px-6 reveal-up">
             <div className="flex items-center gap-3 mb-6">
@@ -108,81 +141,19 @@ export default function MansarovarPage() {
               Situated at an altitude of 15,015 feet, **Lake Mansarovar** is more than just the highest freshwater body in the world; it is the spiritual crucible of the Tibetan plateau. For the seeker, a holy dip in its crystalline turquoise waters is believed to cleanse the karma of lifetimes. 
             </p>
             <p className="text-slate-500 text-sm md:text-base leading-relaxed">
-              Under the light of the full moon, the lake transforms into a mirror for the stars, offering a profound sense of stillness that prepares the pilgrim for the final trek around Mount Kailash. This sacred reservoir, born from the mind of Brahma, remains the ultimate destination for purification, reflection, and divine connection.
+              Under the light of the full moon, the lake transforms into a mirror for the stars, offering a profound sense of stillness that prepares the pilgrim for the final trek around Mount Kailash.
             </p>
           </div>
         </section>
 
-        {/* LOGISTICS & PREPARATION */}
+        {/* BATCHES */}
         <section className="py-16 md:py-24 bg-slate-50">
           <div className="max-w-7xl mx-auto px-6">
-            <div className="mb-12 text-center reveal-up">
-                <h2 className="text-3xl md:text-5xl font-black text-slate-900 uppercase tracking-tight">Expedition <span className="text-indigo-600">Logistics</span></h2>
-                <p className="text-slate-500 mt-4 max-w-xl mx-auto text-sm">Everything you need to know about the living conditions and preparation for the Tibetan Plateau.</p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {/* Accommodation */}
-              <div className="reveal-up bg-white p-8 rounded-3xl shadow-sm border border-slate-100">
-                <div className="flex items-center gap-4 mb-6">
-                    <BedDouble className="text-indigo-600" size={32} />
-                    <h3 className="text-lg font-black uppercase tracking-tight">Stay & Housing</h3>
-                </div>
-                <div className="space-y-4">
-                    <div className="pb-4 border-b border-slate-50">
-                        <p className="text-[10px] font-bold text-indigo-600 uppercase tracking-widest">Kathmandu</p>
-                        <p className="text-slate-600 text-sm">5-Star Luxury (Marriott/Similar) with all modern amenities.</p>
-                    </div>
-                    <div>
-                        <p className="text-[10px] font-bold text-indigo-600 uppercase tracking-widest">Tibet / Parikrama</p>
-                        <p className="text-slate-600 text-sm">Towns have 3-star hotels. During Kora, stay in <strong>Basic Mud Houses/Guesthouses</strong>. Shared dorms, limited electricity, and common dry toilets.</p>
-                    </div>
-                </div>
-              </div>
-
-              {/* Meals */}
-              <div className="reveal-up delay-100 bg-white p-8 rounded-3xl shadow-sm border border-slate-100">
-                <div className="flex items-center gap-4 mb-6">
-                    <Utensils className="text-indigo-600" size={32} />
-                    <h3 className="text-lg font-black uppercase tracking-tight">Satvik Dining</h3>
-                </div>
-                <p className="text-slate-500 text-sm leading-relaxed mb-4">Our private kitchen caravan travels with you to ensure hygiene and altitude-friendly nutrition.</p>
-                <ul className="space-y-2">
-                    {["Light Breakfast: Poha/Oats", "Hot Lunch: Dal-Rice/Khichdi", "Evening: Garlic Soup (O2 help)", "100% Vegetarian & Fresh"].map((item, idx) => (
-                        <li key={idx} className="flex items-center gap-2 text-xs font-bold text-slate-700 uppercase">
-                            <span className="h-1 w-1 bg-indigo-600 rounded-full" /> {item}
-                        </li>
-                    ))}
-                </ul>
-              </div>
-
-              {/* Gear */}
-              <div className="reveal-up delay-200 bg-white p-8 rounded-3xl shadow-sm border border-slate-100">
-                <div className="flex items-center gap-4 mb-6">
-                    <Shirt className="text-indigo-600" size={32} />
-                    <h3 className="text-lg font-black uppercase tracking-tight">Gear & Wear</h3>
-                </div>
-                <p className="text-slate-500 text-sm leading-relaxed mb-4">Temperatures vary from 15°C to -10°C. Layering is mandatory.</p>
-                <div className="grid grid-cols-2 gap-2">
-                    {["Heavy Down Jacket", "Thermal Inners", "High-Ankle Boots", "Woolen Balaclava", "Polarized Sunnies", "Rain Poncho"].map((item, idx) => (
-                        <span key={idx} className="text-[9px] font-bold bg-slate-50 p-2 rounded-lg border border-slate-100 uppercase tracking-tighter">
-                            {item}
-                        </span>
-                    ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* BATCHES */}
-        <section className="py-16 md:py-24 bg-white">
-          <div className="max-w-7xl mx-auto px-6">
-            <div className="mb-12 reveal-left">
+            <div className="mb-12 reveal-left text-center md:text-left">
               <h2 className="text-3xl md:text-5xl font-black text-slate-900 uppercase tracking-tight mb-4">
                 Full Moon <span className="text-indigo-600 italic font-serif lowercase">Batches</span>
               </h2>
-              <div className="h-1 w-20 bg-indigo-600 rounded-full" />
+              <div className="h-1 w-20 bg-indigo-600 rounded-full mx-auto md:mx-0" />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 reveal-up">
@@ -242,7 +213,7 @@ export default function MansarovarPage() {
                     </div>
                   ))}
                 </div>
-                <Link href="/contact" className="flex items-center justify-center gap-2 w-full bg-indigo-600 py-5 rounded-full font-bold text-[11px] uppercase tracking-widest hover:bg-white hover:text-slate-950 transition-all">
+                <Link href="/booking" className="flex items-center justify-center gap-2 w-full bg-indigo-600 py-5 rounded-full font-bold text-[11px] uppercase tracking-widest hover:bg-white hover:text-slate-950 transition-all">
                   Apply Now <ArrowRight size={16} />
                 </Link>
               </div>
@@ -256,6 +227,95 @@ export default function MansarovarPage() {
           </aside>
         </section>
 
+        {/* --- ADDED SECTIONS START HERE --- */}
+
+        {/* 1. INCLUSIONS & EXCLUSIONS */}
+        <section className="py-16 md:py-24 bg-slate-950 text-white">
+          <div className="max-w-7xl mx-auto px-6">
+            <div className="grid lg:grid-cols-2 gap-16">
+              <div className="reveal-left">
+                <h3 className="text-3xl font-black uppercase tracking-tight mb-8 flex items-center gap-3">
+                  <CheckCircle2 className="text-indigo-500" /> What's <span className="text-indigo-500">Included</span>
+                </h3>
+                <div className="grid gap-4">
+                  {inclusions.map((item, i) => (
+                    <div key={i} className="flex items-start gap-4 p-4 rounded-2xl bg-white/5 border border-white/10">
+                      <div className="h-2 w-2 rounded-full bg-indigo-500 mt-2" />
+                      <p className="text-sm font-bold text-slate-300 uppercase tracking-wide">{item}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className="reveal-right">
+                <h3 className="text-3xl font-black uppercase tracking-tight mb-8 flex items-center gap-3">
+                  <XCircle className="text-rose-500" /> What's <span className="text-rose-500">Excluded</span>
+                </h3>
+                <div className="grid gap-4">
+                  {exclusions.map((item, i) => (
+                    <div key={i} className="flex items-start gap-4 p-4 rounded-2xl bg-white/5 border border-white/5">
+                      <div className="h-2 w-2 rounded-full bg-rose-500/50 mt-2" />
+                      <p className="text-sm font-bold text-slate-500 uppercase tracking-wide">{item}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 2. REVIEWS SECTION */}
+        <section className="py-16 md:py-24 bg-white">
+          <div className="max-w-7xl mx-auto px-6">
+            <div className="text-center mb-16 reveal-up">
+              <h2 className="text-3xl md:text-5xl font-black text-slate-900 uppercase tracking-tight">Pilgrim <span className="text-indigo-600">Testimonials</span></h2>
+              <p className="text-slate-500 mt-4 uppercase text-[10px] font-black tracking-widest">Verified 2024-25 Batch Reviews</p>
+            </div>
+            <div className="grid md:grid-cols-3 gap-8">
+              {reviews.map((rev, i) => (
+                <div key={i} className="reveal-up p-8 rounded-[2.5rem] bg-slate-50 border border-slate-100 flex flex-col">
+                  <div className="flex gap-1 mb-6">
+                    {[...Array(rev.rating)].map((_, idx) => (
+                      <Star key={idx} size={14} className="fill-amber-400 text-amber-400" />
+                    ))}
+                  </div>
+                  <p className="text-slate-600 italic mb-8 leading-relaxed">"{rev.text}"</p>
+                  <div className="mt-auto">
+                    <p className="font-black text-slate-900 uppercase text-xs">{rev.name}</p>
+                    <p className="text-[10px] font-bold text-indigo-600 uppercase tracking-widest">{rev.location}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 3. FAQ SECTION (NOW LAST) */}
+        <section className="py-16 md:py-24 bg-slate-50">
+          <div className="max-w-3xl mx-auto px-6">
+            <div className="text-center mb-16 reveal-up">
+              <h2 className="text-3xl md:text-5xl font-black text-slate-900 uppercase tracking-tight">Expedition <span className="text-indigo-600">FAQ</span></h2>
+            </div>
+            <div className="space-y-4">
+              {faqs.map((faq, i) => (
+                <div key={i} className="reveal-up border border-slate-200 bg-white rounded-2xl overflow-hidden transition-all duration-300">
+                  <button 
+                    onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                    className="w-full p-6 text-left flex justify-between items-center bg-white hover:bg-slate-50 transition-colors"
+                  >
+                    <span className="font-black uppercase text-xs tracking-tight text-slate-900">{faq.q}</span>
+                    {openFaq === i ? <Minus size={16} /> : <Plus size={16} />}
+                  </button>
+                  {openFaq === i && (
+                    <div className="p-6 bg-white border-t border-slate-100 text-slate-500 text-sm leading-relaxed animate-in fade-in slide-in-from-top-1">
+                      {faq.a}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* FINAL CTA */}
         <section className="py-20 md:py-32 text-center bg-slate-950 text-white rounded-t-[3rem] relative overflow-hidden">
           <div className="relative z-10 px-6">
@@ -263,7 +323,7 @@ export default function MansarovarPage() {
               The Journey of <br/> <span className="text-indigo-500 italic font-serif lowercase">a Lifetime</span>
             </h2>
             <Link 
-              href="/contact" 
+              href="/booking" 
               className="bg-white text-slate-950 px-10 py-5 rounded-full font-black text-xs uppercase tracking-widest hover:bg-indigo-600 hover:text-white transition-all inline-block"
             >
               Start Your 2026 Odyssey
